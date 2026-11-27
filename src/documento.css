@@ -1,0 +1,713 @@
+/**
+ * Estilos del dossier imprimible. Solo se cargan en /documento.
+ * Las medidas se expresan en milímetros para coincidir con el A4 del PDF.
+ */
+
+.doc {
+  --doc-navy: #102b46;
+  --doc-teal: #087e8b;
+  --doc-gold: #eaae42;
+  --doc-mist: #f0f4f8;
+  --doc-line: #d7e1ea;
+  --doc-body: #46586b;
+  color: var(--doc-navy);
+  background: #fff;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  font-size: 9.1pt;
+  line-height: 1.42;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.doc *,
+.doc *::before,
+.doc *::after {
+  box-sizing: border-box;
+}
+
+.doc p {
+  margin: 0 0 2.4mm;
+  text-wrap: pretty;
+}
+
+.doc h1,
+.doc h2,
+.doc h3,
+.doc h4 {
+  margin: 0;
+  text-wrap: balance;
+}
+
+.doc ul,
+.doc ol {
+  margin: 0;
+  padding-left: 5mm;
+}
+
+.doc li {
+  margin-bottom: 1mm;
+}
+
+.doc strong {
+  font-weight: 700;
+}
+
+/* Vista previa en pantalla */
+@media screen {
+  body:has(.doc) {
+    background: #e9eef3;
+  }
+  .doc {
+    margin: 10mm auto;
+    box-shadow: 0 8px 34px rgba(16, 43, 70, 0.16);
+  }
+  .doc-vertical {
+    width: 180mm;
+    min-height: 267mm;
+    padding: 15mm;
+  }
+  .doc-horizontal {
+    width: 273mm;
+    min-height: 186mm;
+    padding: 12mm;
+  }
+}
+
+/* ── Portada ─────────────────────────────────────────────────── */
+
+.doc-portada {
+  min-height: 254mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  break-after: page;
+  page-break-after: always;
+}
+
+.doc-membrete {
+  display: flex;
+  align-items: center;
+  gap: 5mm;
+  padding-bottom: 5mm;
+  border-bottom: 1.2pt solid var(--doc-navy);
+}
+
+.doc-membrete > div:first-child {
+  display: flex;
+  flex-direction: column;
+}
+
+.doc-membrete-universidad {
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: 15pt;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.doc-membrete-seccional {
+  font-size: 8pt;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--doc-teal);
+}
+
+.doc-membrete-linea {
+  flex: 1;
+  height: 1pt;
+  background: var(--doc-line);
+}
+
+.doc-membrete-facultad {
+  font-size: 7.5pt;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--doc-body);
+}
+
+.doc-portada-titulo {
+  margin-top: 18mm;
+}
+
+.doc-portada-etiqueta {
+  display: inline-block;
+  padding: 1.5mm 3mm;
+  border: 0.6pt solid var(--doc-teal);
+  border-radius: 2mm;
+  color: var(--doc-teal);
+  font-size: 7.5pt;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.doc-portada-titulo h1 {
+  margin-top: 8mm;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: 39pt;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  font-weight: 700;
+}
+
+.doc-portada-titulo h2 {
+  margin-top: 5mm;
+  font-size: 19pt;
+  font-weight: 500;
+  color: var(--doc-teal);
+  letter-spacing: -0.01em;
+}
+
+.doc-regla-dorada {
+  width: 14mm;
+  height: 1.4mm;
+  margin: 5mm 0;
+  border-radius: 2mm;
+  background: var(--doc-gold);
+}
+
+.doc-regla-grande {
+  width: 26mm;
+  height: 1.8mm;
+  margin: 9mm 0 6mm;
+}
+
+.doc-portada-bajada {
+  max-width: 140mm;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: 12pt;
+  line-height: 1.55;
+  color: var(--doc-body);
+}
+
+.doc-portada-ficha {
+  margin-top: 16mm;
+  padding: 5mm 6mm;
+  border: 0.6pt solid var(--doc-line);
+  border-radius: 2mm;
+  background: #fbfcfe;
+}
+
+.doc-enlace-portal {
+  margin: 5mm 0 0;
+  font-size: 8.5pt;
+  line-height: 1.5;
+  color: var(--doc-body);
+}
+
+.doc-enlace-portal a {
+  color: var(--doc-teal);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 1.5pt;
+  overflow-wrap: anywhere;
+}
+
+.doc-enlace-portal-ficha {
+  margin: 0 0 6mm;
+  padding: 3mm 4mm;
+  border: 0.6pt solid var(--doc-line);
+  border-radius: 2mm;
+  background: #fbfcfe;
+}
+
+.doc-portada-pie {
+  margin: 8mm 0 0;
+  padding-top: 3mm;
+  border-top: 0.6pt solid var(--doc-line);
+  font-size: 7.5pt;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--doc-body);
+}
+
+/* ── Estructura ──────────────────────────────────────────────── */
+
+.doc-seccion {
+  break-before: page;
+  page-break-before: always;
+}
+
+.doc-break {
+  break-before: page;
+  page-break-before: always;
+}
+
+.doc-seccion:first-child,
+.doc-horizontal > .doc-seccion:first-child {
+  break-before: auto;
+  page-break-before: auto;
+}
+
+.doc-marcador {
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: 17pt;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+}
+
+.doc-encabezado-capitulo {
+  margin-bottom: 6mm;
+  padding-bottom: 4mm;
+  border-bottom: 0.6pt solid var(--doc-line);
+}
+
+.doc-numero-capitulo {
+  display: inline-block;
+  font-size: 7.3pt;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--doc-teal);
+}
+
+.doc-encabezado-capitulo .doc-regla-dorada {
+  margin-bottom: 0;
+}
+
+.doc-intro {
+  margin-bottom: 5mm;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: 10.5pt;
+  line-height: 1.55;
+  color: var(--doc-body);
+}
+
+.doc-intro-grande {
+  font-size: 12pt;
+  color: var(--doc-navy);
+}
+
+.doc-dos-columnas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5mm;
+  align-items: start;
+}
+
+.doc-bloque {
+  margin: 5mm 0;
+  break-inside: auto;
+}
+
+.doc-bloque > h3 {
+  margin-bottom: 2.5mm;
+  padding-bottom: 1.5mm;
+  border-bottom: 0.5pt solid var(--doc-line);
+  font-size: 10pt;
+  color: var(--doc-navy);
+}
+
+.doc-bloque .doc-bloque {
+  margin: 3mm 0;
+}
+
+.doc-bloque .doc-bloque > h3 {
+  font-size: 9pt;
+  color: var(--doc-teal);
+}
+
+.doc-subtitulo-campo {
+  display: block;
+  margin: 3mm 0 1.5mm;
+  font-size: 7pt;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--doc-teal);
+}
+
+.doc-pie-nota {
+  margin-top: 2mm;
+  font-size: 8pt;
+  color: var(--doc-body);
+}
+
+.doc-nota {
+  margin: 4mm 0;
+  padding: 3mm 4mm;
+  border-left: 1.5mm solid var(--doc-gold);
+  border-radius: 0 1.5mm 1.5mm 0;
+  background: #fdf7e9;
+  font-size: 8.5pt;
+  line-height: 1.45;
+  color: #6a5322;
+  break-inside: avoid;
+}
+
+/* ── Fichas y campos ─────────────────────────────────────────── */
+
+.doc-registro {
+  margin: 3.5mm 0;
+  padding: 3mm 4mm;
+  border: 0.5pt solid var(--doc-line);
+  border-radius: 1.8mm;
+  background: #fff;
+  break-inside: avoid;
+}
+
+.doc-registro > header {
+  display: flex;
+  align-items: baseline;
+  gap: 2.5mm;
+  margin-bottom: 2mm;
+  padding-bottom: 2mm;
+  border-bottom: 0.5pt solid var(--doc-line);
+}
+
+.doc-registro > header h3 {
+  flex: 1;
+  font-size: 10pt;
+  line-height: 1.25;
+}
+
+.doc-codigo {
+  flex: 0 0 auto;
+  padding: 0.6mm 1.8mm;
+  border-radius: 1mm;
+  background: var(--doc-navy);
+  color: #fff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 7pt;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.doc-estado {
+  flex: 0 0 auto;
+  padding: 0.6mm 1.6mm;
+  border: 0.5pt solid currentColor;
+  border-radius: 2mm;
+  font-size: 6.5pt;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.doc-estado-actual {
+  color: #2a5175;
+  background: #e6edf3;
+}
+
+.doc-estado-propuesto {
+  color: #066a75;
+  background: #edf6f7;
+}
+
+.doc-estado-brecha {
+  color: #a85b2b;
+  background: #f7eadf;
+}
+
+.doc-estado-objetivo {
+  color: #8a6415;
+  background: #fdf5e5;
+}
+
+.doc-campos {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.2mm;
+  margin: 0;
+}
+
+.doc-campos > div {
+  display: grid;
+  grid-template-columns: 27% 1fr;
+  gap: 3mm;
+}
+
+.doc-campos dt {
+  font-size: 7.2pt;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--doc-teal);
+}
+
+.doc-campos dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.doc-lista {
+  font-size: 8.6pt;
+}
+
+.doc-lista-corta {
+  padding-left: 4mm;
+  font-size: 8.2pt;
+}
+
+.doc-tarjetas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5mm;
+}
+
+.doc-tarjeta {
+  padding: 2.5mm 3mm;
+  border: 0.5pt solid var(--doc-line);
+  border-top: 1.2mm solid var(--doc-teal);
+  border-radius: 1.4mm;
+  background: #fbfcfe;
+  break-inside: avoid;
+}
+
+.doc-tarjeta > span {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 6.5pt;
+  color: var(--doc-teal);
+}
+
+.doc-tarjeta h4 {
+  margin: 1mm 0 1.5mm;
+  font-size: 8.5pt;
+}
+
+.doc-tarjeta .doc-lista {
+  padding-left: 3.5mm;
+  font-size: 7.4pt;
+}
+
+.doc-tarjeta-capa {
+  border-top-width: 1.2mm;
+  text-align: center;
+}
+
+.doc-tarjeta-capa p {
+  margin: 1mm 0 0;
+  font-size: 7.5pt;
+  font-weight: 700;
+}
+
+/* ── Tablas ──────────────────────────────────────────────────── */
+
+.doc-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 7.8pt;
+  line-height: 1.35;
+}
+
+.doc-tabla th,
+.doc-tabla td {
+  padding: 1.7mm 2mm;
+  border: 0.5pt solid var(--doc-line);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.doc-tabla thead {
+  display: table-header-group;
+}
+
+.doc-tabla thead th {
+  background: var(--doc-navy);
+  color: #fff;
+  font-size: 7pt;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.doc-tabla tbody tr {
+  break-inside: avoid;
+}
+
+.doc-tabla tbody tr:nth-child(even) {
+  background: #f7fafc;
+}
+
+.doc-tabla-compacta {
+  font-size: 7.1pt;
+}
+
+.doc-tabla-compacta th,
+.doc-tabla-compacta td {
+  padding: 1.2mm 1.5mm;
+}
+
+.doc-tabla-raci th:first-child,
+.doc-tabla-raci td:first-child {
+  width: 20%;
+}
+
+.doc-tabla-raci th:not(:first-child),
+.doc-tabla-raci td:not(:first-child) {
+  width: 10%;
+  text-align: center;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-weight: 700;
+}
+
+.doc-tabla-crud {
+  font-size: 6.1pt;
+}
+
+.doc-tabla-crud th,
+.doc-tabla-crud td {
+  padding: 0.8mm 0.6mm;
+  text-align: center;
+}
+
+.doc-tabla-crud th:first-child,
+.doc-tabla-crud td:first-child {
+  width: 8%;
+  text-align: left;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* ── Índice y KPIs ───────────────────────────────────────────── */
+
+.doc-indice {
+  list-style: none;
+  padding: 0;
+  margin: 4mm 0;
+  font-size: 9.2pt;
+}
+
+.doc-indice li {
+  display: flex;
+  align-items: baseline;
+  gap: 2mm;
+  padding: 1.4mm 0;
+  border-bottom: 0.4pt dotted var(--doc-line);
+}
+
+.doc-indice-puntos {
+  flex: 1;
+  border-bottom: 0.5pt dotted #a9b9c8;
+}
+
+.doc-indice-pagina {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 8.5pt;
+  font-variant-numeric: tabular-nums;
+  color: var(--doc-teal);
+}
+
+.doc-kpis {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 2mm;
+  margin: 5mm 0;
+}
+
+.doc-kpis > div {
+  padding: 3mm 2mm;
+  border: 0.5pt solid var(--doc-line);
+  border-top: 1.2mm solid var(--doc-gold);
+  border-radius: 1.2mm;
+  text-align: center;
+  background: #fff;
+}
+
+.doc-kpis strong {
+  display: block;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: 20pt;
+  line-height: 1;
+}
+
+.doc-kpis span {
+  display: block;
+  margin-top: 1mm;
+  font-size: 6.6pt;
+  line-height: 1.25;
+  text-transform: uppercase;
+  color: var(--doc-body);
+}
+
+/* ── Anexo C ─────────────────────────────────────────────────── */
+
+.doc-figura {
+  margin: 0;
+  padding: 0;
+  break-before: page;
+  page-break-before: always;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.doc-figura figcaption {
+  margin-bottom: 3mm;
+  padding-bottom: 2mm;
+  border-bottom: 0.6pt solid var(--doc-line);
+}
+
+.doc-figura figcaption > span {
+  font-size: 7pt;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--doc-teal);
+}
+
+.doc-figura figcaption h2 {
+  margin: 1mm 0;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: 14pt;
+}
+
+.doc-figura figcaption p {
+  margin: 0;
+  font-size: 8.5pt;
+  color: var(--doc-body);
+}
+
+.doc-lienzo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2mm;
+  min-height: 0;
+}
+
+.doc-lienzo svg {
+  display: block;
+  width: 100% !important;
+  height: auto !important;
+  max-height: 146mm;
+}
+
+.doc-lienzo svg:first-child:has(+ svg) {
+  max-height: 124mm;
+}
+
+.doc-lienzo svg + svg {
+  max-height: 14mm;
+}
+
+.doc-lienzo table {
+  width: 100%;
+}
+
+.doc-como-leer {
+  margin: 3mm 0 0 !important;
+  padding: 2.2mm 3mm;
+  border-left: 1.2mm solid var(--doc-gold);
+  background: #fdf7e9;
+  font-size: 8pt !important;
+  line-height: 1.4;
+  color: #6a5322 !important;
+}
+
+/* Evita huérfanos y cortes en todo el documento */
+.doc h1,
+.doc h2,
+.doc h3,
+.doc h4 {
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+.doc table,
+.doc figure,
+.doc .doc-nota {
+  break-inside: avoid;
+}
+
+.doc .doc-bloque > p:first-of-type {
+  break-after: avoid;
+}
