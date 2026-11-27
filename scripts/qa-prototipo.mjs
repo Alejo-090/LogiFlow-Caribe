@@ -1,7 +1,8 @@
 import puppeteer from 'puppeteer-core';
 import path from 'node:path';
 
-const base = 'file:///' + path.resolve('dist/index.html').replace(/\\/g, '/').replace(/ /g, '%20');
+const local = 'file:///' + path.resolve('dist/index.html').replace(/\\/g, '/').replace(/ /g, '%20');
+const base = process.env.BASE_URL ? process.env.BASE_URL.replace(/\/$/, '') : local;
 const browser = await puppeteer.launch({
   executablePath: 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
   headless: true,
