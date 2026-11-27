@@ -16,7 +16,10 @@ implementado. La capa **ACTUAL** describe mecanismos hipotéticos de operación,
 
 ### Opción A · sin instalación (recomendada para sustentación)
 
-Abrir con doble clic el archivo:
+Versión publicada en GitHub Pages: https://alejo-090.github.io/LogiFlow-Caribe/  
+El repositorio publica automáticamente `docs/index.html` mediante `.github/workflows/pages.yml`.
+
+Para abrir el archivo directamente desde disco, dar doble clic a:
 
 ```
 dist/index.html
